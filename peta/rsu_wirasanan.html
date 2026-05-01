@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rute Angkot Purbalingga</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+    <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+
+
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        /* CSS untuk mengubah Link menjadi Button */
+        .back-btn {
+            display: inline-flex;       /* Agar icon dan teks sejajar */
+            align-items: center;        /* Vertikal center */
+            gap: 8px;                   /* Jarak antara icon dan teks */
+            
+            background-color: #66b7c0;  /* Warna latar biru */
+            color: white;               /* Warna teks putih */
+            
+            padding: 10px 20px;         /* Ruang di dalam tombol */
+            border-radius: 5px;         /* Sudut membulat */
+            text-decoration: none;      /* Menghilangkan garis bawah link */
+            font-weight: bold;          /* Teks tebal */
+            font-family: Arial, sans-serif;
+            transition: background 0.3s; /* Efek transisi halus */
+            border: none;
+            cursor: pointer;
+        }
+        .back-btn:hover {
+            background-color: #0056b3;  /* Warna menjadi lebih gelap */
+            color: white;
+        }
+        #map {
+            height: 500px;
+            width: 100%;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Legend di kanan bawah */
+        .map-legend {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            font-size: 14px;
+            line-height: 20px;
+            z-index: 9999;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .legend-icon {
+            width: 15px;
+            height: 15px;
+            background-color: blue;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .legend-road {
+            width: 25px;
+            height: 5px;
+            background-color: red;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Rute Angkot RSU Wirasana</h1>
+        <p>Peta interaktif dengan titik koordinat</p>
+        <a href="../index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a>
+    </header>
+
+    <div class="container">
+        <div id="map"></div>
+
+        <!-- Legend di kanan bawah -->
+        <div class="map-legend">
+            <h4>Keterangan Simbol</h4>
+            
+            <div class="legend-item">
+                <div class="legend-icon"></div>
+                <span>Pemberhentian Angkot</span>
+            </div>
+
+            <div class="legend-item">
+                <div class="legend-road"></div>
+                <span>Jalur Jalan Utama</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var map = L.map('map').setView([-7.390553, 109.363502], 20);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        var routePoints = [
+            [-7.398043059843378, 109.34997416821668], // Terminal
+            [-7.399641351254915, 109.34882737397952], // Barat Pasar Segamas
+            [-7.399218577100461, 109.35017274955246], // May. Jend. Sungkono
+            [-7.388224439652003, 109.35655026569087], // Jl. Jend.A.Yani
+            [-7.389792773451679, 109.36510952166981], // Jl. Jend. Sudirman
+            [-7.386224217083395, 109.35742203635402], // Jl. May.Jend. Suprapto
+            [-7.379520013159503, 109.35851863685538], // Jl. AW. Sumarmo
+            [-7.378974441811131, 109.35811541256665], // Sirongge
+            [-7.377971432522375, 109.36156995235787], // RSUD Purbalingga
+            [-7.370249080928595, 109.3714337833829],  // Galuh
+            [-7.377350012587469, 109.36361512166967], // Jl. Tentara Pelajar
+            [-7.386542134439325, 109.36195164929268], // Jl. DI Panjaitan
+            [-7.387608876689472, 109.36417043685555], // Jl. Onje
+            [-7.390003595440914, 109.36313987918474], // Jl. Alun- Alun Selatan
+            [-7.390689896761807, 109.35821222623153], // Jl. Kominot (Kapt. P Tendean/Notosumarsono)
+            [-7.388224439652003, 109.35655026569087], // Jl. Jend. A Yani
+            [-7.398043059843378, 109.34997416821668]  // Terminal (Selesai)
+        ];
+
+        L.Routing.control({
+            waypoints: [
+                L.latLng(-7.398043059843378, 109.34997416821668), // Terminal
+                L.latLng(-7.399641351254915, 109.34882737397952), // Barat Pasar Segamas
+                L.latLng(-7.399218577100461, 109.35017274955246), // May. Jend. Sungkono
+                L.latLng(-7.388224439652003, 109.35655026569087), // Jl. Jend.A.Yani
+                L.latLng(-7.389792773451679, 109.36510952166981), // Jl. Jend. Sudirman
+                L.latLng(-7.386224217083395, 109.35742203635402), // Jl. May.Jend. Suprapto
+                L.latLng(-7.379520013159503, 109.35851863685538), // Jl. AW. Sumarmo
+                L.latLng(-7.378974441811131, 109.35811541256665), // Sirongge
+                L.latLng(-7.377971432522375, 109.36156995235787), // RSUD Purbalingga
+                L.latLng(-7.370249080928595, 109.3714337833829),  // Galuh
+                L.latLng(-7.377350012587469, 109.36361512166967), // Jl. Tentara Pelajar
+                L.latLng(-7.386542134439325, 109.36195164929268), // Jl. DI Panjaitan
+                L.latLng(-7.387608876689472, 109.36417043685555), // Jl. Onje
+                L.latLng(-7.390003595440914, 109.36313987918474), // Jl. Alun- Alun Selatan
+                L.latLng(-7.390689896761807, 109.35821222623153), // Jl. Kominot
+                L.latLng(-7.388224439652003, 109.35655026569087), // Jl. Jend. A Yani
+                L.latLng(-7.398043059843378, 109.34997416821668)  // Terminal
+                
+            ],
+            routeWhileDragging: false,
+            lineOptions: {
+                styles: [{ color: 'orange', weight: 4 }]
+            }
+        }).addTo(map);
+
+        // var route = L.polyline(routePoints, {color: 'red', weight: 5}).addTo(map);
+
+        // L.marker([-7.398270629431735, 109.3501780134904]).addTo(map)
+        //     .bindPopup('<b>Tempat Awal: Terminal Purbalinggs</b><br>Koordinat: -7.398270629431735, 109.3501780134904');
+
+        // L.marker([-6.1944, 106.8227]).addTo(map)
+        //     .bindPopup('<b>Halte 1: Bundaran HI</b><br>Koordinat: -6.1944, 106.8227');
+
+        // L.marker([-6.1951, 106.8203]).addTo(map)
+        //     .bindPopup('<b>Halte 2: Grand Indonesia</b><br>Koordinat: -6.1951, 106.8203');
+
+        // L.marker([-6.2446, 106.8006]).addTo(map)
+        //     .bindPopup('<b>Halte 3: Blok M</b><br>Koordinat: -6.2446, 106.8006');
+    </script>
+
+</body>
+</html>

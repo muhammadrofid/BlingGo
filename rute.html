@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Peta dan informasi rute angkutan kota di Kabupaten Purbalingga">
+    <meta name="keywords" content="rute angkot, trayek purbalingga, peta angkot, transportasi publik, blinggo">
+    <meta name="author" content="BlingGo Team">
+    <title>Peta Rute Angkot - BlingGo Purbalingga</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="assets/css/fontawesome.css">
+    <link rel="stylesheet" href="assets/css/templatemo-space-dynamic.css">
+    <link rel="stylesheet" href="assets/css/animated.css">
+    <link rel="stylesheet" href="assets/css/owl.css">
+    <link rel="stylesheet" href="assets/css/rute-style.css">
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Leaflet CSS for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""/>
+    
+    <!-- Leaflet Marker Cluster CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+</head>
+
+<body>
+
+    <!-- ***** Preloader Start ***** -->
+    <div id="js-preloader" class="js-preloader">
+        <div class="preloader-inner">
+            <span class="dot"></span>
+            <div class="dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+    <!-- ***** Preloader End ***** -->
+
+    <!-- ***** Header Area Start ***** -->
+    <header class="header-area header-sticky wow slideInDown" data-wow-duration="0.75s" data-wow-delay="0s">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav">
+                        <!-- ***** Logo Start ***** -->
+                        <a href="index.html" class="logo">
+                            <img src="assets/images/logo.png" alt="Logo BlingGo">
+                        </a>
+                        <!-- ***** Logo End ***** -->
+                        
+                        <!-- ***** Menu Start ***** -->
+                        <ul class="nav">
+                            <li class="scroll-to-section"><a href="index.html">Beranda</a></li>
+                            <li class="scroll-to-section"><a href="index.html#about">Layanan</a></li>
+                            <li class="scroll-to-section"><a href="index.html#services">Tujuan</a></li>
+                            <li class="scroll-to-section"><a href="rute.html" class="active">Rute</a></li>
+                            <li class="scroll-to-section"><a href="index.html#blog">Berita</a></li>
+                            <li class="scroll-to-section"><a href="index.html#contact">Kontak</a></li>
+                            <li class="scroll-to-section">
+                                <div class="main-red-button">
+                                    <a href="index.html#contact">Hubungi Kami</a>
+                                </div>
+                            </li>
+                        </ul>
+                        <a class='menu-trigger'>
+                            <span>Menu</span>
+                        </a>
+                        <!-- ***** Menu End ***** -->
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ***** Header Area End ***** -->
+
+    <!-- ***** Hero Section ***** -->
+    <div class="main-banner rute-hero wow fadeIn" id="top" data-wow-duration="1s" data-wow-delay="0.5s">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="row">
+                        <div class="col-lg-6 align-self-center">
+                            <div class="left-content header-text wow fadeInLeft" data-wow-duration="1s" data-wow-delay="1s">
+                                <h6>Eksplorasi Rute Angkot</h6>
+                                <h2>Peta Interaktif <span>Rute Angkot</span> Purbalingga</h2>
+                                <p>Temukan seluruh rute angkutan kota di Kabupaten Purbalingga secara digital. Cari rute tercepat, titik pemberhentian, dan informasi trayek lengkap.</p>
+                                <div class="quick-stats mt-4">
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <div class="stat-box">
+                                                <h3>24+</h3>
+                                                <p>Trayek</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="stat-box">
+                                                <h3>150+</h3>
+                                                <p>Halte</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="stat-box">
+                                                <h3>300+</h3>
+                                                <p>Angkot</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="right-image wow fadeInRight" data-wow-duration="1s" data-wow-delay="0.5s">
+                                <img src="assets/images/LOGO BLING GO.png" alt="Peta Rute Angkot Purbalingga">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ***** Filter Section ***** -->
+    <section class="filter-section section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-heading text-center">
+                        <h2>Filter Rute Berdasarkan</h2>
+                        <p>Pilih kategori rute yang ingin Anda eksplorasi</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">Semua Rute</button>
+                        <button class="filter-btn" data-filter="penumpang">Angkutan Penumpang</button>
+                        <button class="filter-btn" data-filter="khusus">Angkutan Khusus</button>
+                        <button class="filter-btn" data-filter="wisata">Angkutan Wisata</button>
+                        <button class="filter-btn" data-filter="mikrotrans">Mikrotrans</button>
+                        <button class="filter-btn" data-filter="royaltrans">Royaltrans</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ***** Map Section ***** -->
+    <section class="map-section section">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="map-container">
+                        <div id="rute-map"></div>
+                        <div class="map-controls">
+                            <button class="map-control-btn" id="zoom-in">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button class="map-control-btn" id="zoom-out">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button class="map-control-btn" id="locate-me">
+                                <i class="fas fa-location-arrow"></i>
+                            </button>
+                            <button class="map-control-btn" id="reset-view">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="route-info-sidebar">
+                        <div class="sidebar-header">
+                            <h4><i class="fas fa-route"></i> Informasi Rute</h4>
+                            <button class="close-sidebar" id="close-sidebar">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="route-details" id="route-details">
+                            <div class="default-message">
+                                <div class="text-center py-5">
+                                    <i class="fas fa-route fa-3x text-muted mb-3"></i>
+                                    <h5>Pilih Rute</h5>
+                                    <p class="text-muted">Klik pada salah satu rute di peta atau daftar untuk melihat detail informasi</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="route-list">
+                            <h5><i class="fas fa-list"></i> Daftar Rute</h5>
+                            <div class="list-group" id="route-list">
+                                <!-- Route items will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ***** Popular Routes Section ***** -->
+    <section class="popular-routes section bg-light"><br>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-heading text-center">
+                        <h2>Rute <em>Terpopuler</em></h2>
+                        <p>Rute angkot yang paling sering dicari oleh pengguna</p>
+                    </div>
+                </div>
+            </div><br>
+
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="popular-route-card">
+                        <div class="route-icon">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <h4>Terminal - Alun-alun</h4>
+                        <p class="route-code">Kode: T01</p>
+                        <p class="route-desc">Rute utama menghubungkan Terminal Purbalingga dengan pusat kota</p>
+                        <div class="route-stats">
+                            <span><i class="fas fa-clock"></i> 25-30 menit</span>
+                            <span><i class="fas fa-road"></i> 8.5 km</span>
+                            <span><i class="fas fa-money-bill-wave"></i> Rp 3,000</span>
+                        </div>
+                        <button class="btn-view-route" data-route="t01">Lihat di Peta</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="popular-route-card">
+                        <div class="route-icon">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <h4>Purbalingga - Bobotsari</h4>
+                        <p class="route-code">Kode: P02</p>
+                        <p class="route-desc">Rute penghubung kota dengan kecamatan Bobotsari</p>
+                        <div class="route-stats">
+                            <span><i class="fas fa-clock"></i> 40-45 menit</span>
+                            <span><i class="fas fa-road"></i> 12 km</span>
+                            <span><i class="fas fa-money-bill-wave"></i> Rp 5,000</span>
+                        </div>
+                        <a href="peta/bobotsari.html"<button class="btn-view-route" data-route="p02">Lihat di Peta</button></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="popular-route-card">
+                        <div class="route-icon">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <h4>Bukateja - Kejobong</h4>
+                        <p class="route-code">Kode: B03</p>
+                        <p class="route-desc">Rute antar kecamatan di wilayah utara Purbalingga</p>
+                        <div class="route-stats">
+                            <span><i class="fas fa-clock"></i> 35-40 menit</span>
+                            <span><i class="fas fa-road"></i> 10 km</span>
+                            <span><i class="fas fa-money-bill-wave"></i> Rp 4,000</span>
+                        </div>
+                        <button class="btn-view-route" data-route="b03">Lihat di Peta</button>
+                    </div>
+                </div>
+
+                <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="popular-route-card">
+                        <div class="route-icon">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <h4>Terminal - Alun-alun</h4>
+                        <p class="route-code">Kode: T01</p>
+                        <p class="route-desc">Rute utama menghubungkan Terminal Purbalingga dengan pusat kota</p>
+                        <div class="route-stats">
+                            <span><i class="fas fa-clock"></i> 25-30 menit</span>
+                            <span><i class="fas fa-road"></i> 8.5 km</span>
+                            <span><i class="fas fa-money-bill-wave"></i> Rp 3,000</span>
+                        </div>
+                        <button class="btn-view-route" data-route="t01">Lihat di Peta</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="popular-route-card">
+                        <div class="route-icon">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <h4>Purbalingga - Bobotsari</h4>
+                        <p class="route-code">Kode: P02</p>
+                        <p class="route-desc">Rute penghubung kota dengan kecamatan Bobotsari</p>
+                        <div class="route-stats">
+                            <span><i class="fas fa-clock"></i> 40-45 menit</span>
+                            <span><i class="fas fa-road"></i> 12 km</span>
+                            <span><i class="fas fa-money-bill-wave"></i> Rp 5,000</span>
+                        </div>
+                        <button class="btn-view-route" data-route="p02">Lihat di Peta</button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="popular-route-card">
+                        <div class="route-icon">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <h4>Bukateja - Kejobong</h4>
+                        <p class="route-code">Kode: B03</p>
+                        <p class="route-desc">Rute antar kecamatan di wilayah utara Purbalingga</p>
+                        <div class="route-stats">
+                            <span><i class="fas fa-clock"></i> 35-40 menit</span>
+                            <span><i class="fas fa-road"></i> 10 km</span>
+                            <span><i class="fas fa-money-bill-wave"></i> Rp 4,000</span>
+                        </div>
+                        <button class="btn-view-route" data-route="b03">Lihat di Peta</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ***** Route Types Section ***** -->
+    <section class="route-types section"><br>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-heading text-center">
+                        <h2>Jenis <em>Angkutan</em> di Purbalingga</h2>
+                        <p>Kenali berbagai jenis angkutan kota yang beroperasi</p>
+                    </div>
+                </div>
+            </div><br>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="type-card">
+                        <div class="type-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Angkutan Penumpang</h4>
+                        <p>Angkutan reguler untuk penumpang umum dengan rute tetap</p>
+                        <a href="#" class="type-link">Lihat 12 Rute <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="type-card">
+                        <div class="type-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <h4>Angkutan Khusus</h4>
+                        <p>Angkutan untuk keperluan khusus seperti sekolah, dinas, dll</p>
+                        <a href="#" class="type-link">Lihat 5 Rute <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="type-card">
+                        <div class="type-icon">
+                            <i class="fas fa-mountain"></i>
+                        </div>
+                        <h4>Angkutan Wisata</h4>
+                        <p>Angkutan menuju objek wisata di sekitar Purbalingga</p>
+                        <a href="#" class="type-link">Lihat 4 Rute <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="type-card">
+                        <div class="type-icon">
+                            <i class="fas fa-shuttle-van"></i>
+                        </div>
+                        <h4>Mikrotrans & Royaltrans</h4>
+                        <p>Layanan angkutan dengan fasilitas lebih lengkap</p>
+                        <a href="#" class="type-link">Lihat 3 Rute <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ***** How to Use Section ***** -->
+    <section class="how-to-use section bg-light"><br>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-heading text-center">
+                        <h2>Cara Menggunakan <em>Peta Rute</em></h2>
+                        <p>Panduan sederhana untuk memanfaatkan peta rute dengan maksimal</p>
+                    </div>
+                </div>
+            </div><br>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h4>Cari Rute</h4>
+                        <p>Gunakan kotak pencarian untuk menemukan rute berdasarkan lokasi atau tujuan</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h4>Filter Kategori</h4>
+                        <p>Pilih jenis angkutan yang ingin dilihat menggunakan tombol filter</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h4>Klik Rute</h4>
+                        <p>Klik pada garis rute di peta untuk melihat detail informasi lengkap</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h4>Lihat Detail</h4>
+                        <p>Baca informasi rute, titik pemberhentian, dan tarif di panel samping</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+  <div id="contact" class="contact-us section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 align-self-center wow fadeInLeft" data-wow-duration="0.5s" data-wow-delay="0.25s">
+          <div class="section-heading">
+            <h2>Silakan isi formulir di bawah ini dengan pesan yang ingin Anda sampaikan</h2>
+            <p>Sampaikan kritik dan saran Anda agar kami dapat terus meningkatkan kualitas pelayanan dan memberikan yang terbaik bagi Anda.</p>
+            <div class="phone-info">
+              <h4>Hubungi Kami: <span><i class="fa fa-phone"></i> <a href="#">0812-3456-789</a></span></h4>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 wow fadeInRight" data-wow-duration="0.5s" data-wow-delay="0.25s">
+          <form id="contact" action="" method="post">
+            <div class="row">
+              <div class="col-lg-6">
+                <fieldset>
+                  <input type="name" name="name" id="name" placeholder="Nama" autocomplete="on" required>
+                </fieldset>
+              </div>
+              <div class="col-lg-6">
+                <fieldset>
+                  <input type="surname" name="surname" id="surname" placeholder="Nomor Telpon" autocomplete="on" required>
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <input type="text" name="email" id="email" pattern="[^ @]*@[^ @]*" placeholder="Email" required="">
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <textarea name="message" type="text" class="form-control" id="message" placeholder="Pesan" required=""></textarea>  
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <button type="submit" id="form-submit" class="main-button ">Kirim Pesan</button>
+                </fieldset>
+              </div>
+            </div>
+            <div class="contact-dec">
+              <img src="assets/images/contact-decoration.png" alt="">
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Scripts -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/owl-carousel.js"></script>
+    <script src="assets/js/animation.js"></script>
+    <script src="assets/js/imagesloaded.js"></script>
+    <script src="assets/js/templatemo-custom.js"></script>
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+    
+    <!-- Leaflet Marker Cluster -->
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    
+    <!-- Custom Rute Script -->
+    <script src="assets/js/rute-script.js"></script>
+    
+    <!-- Sample Data for Routes -->
+    <script>
+        // Sample route data - in production, this would come from an API
+        const routeData = {
+            "t01": {
+                "name": "Terminal - Alun-alun",
+                "code": "T01",
+                "type": "penumpang",
+                "color": "#FF6B6B",
+                "distance": "8.5 km",
+                "duration": "25-30 menit",
+                "fare": "Rp 3,000",
+                "frequency": "10-15 menit",
+                "operational": "05:00 - 21:00",
+                "description": "Rute utama yang menghubungkan Terminal Purbalingga dengan pusat kota (Alun-alun). Melewati pusat perbelanjaan dan perkantoran.",
+                "stops": [
+                    "Terminal Purbalingga",
+                    "Pertigaan Karanganyar",
+                    "Pasar Wage",
+                    "RSUD Purbalingga",
+                    "Alun-alun Purbalingga"
+                ],
+                "coordinates": [
+                    [-7.388889, 109.363056], // Terminal
+                    [-7.390000, 109.365000], // Pertigaan Karanganyar
+                    [-7.392222, 109.366667], // Pasar Wage
+                    [-7.393889, 109.368333], // RSUD
+                    [-7.395000, 109.370000]  // Alun-alun
+                ]
+            },
+            "p02": {
+                "name": "Purbalingga - Bobotsari",
+                "code": "P02",
+                "type": "penumpang",
+                "color": "#4ECDC4",
+                "distance": "12 km",
+                "duration": "40-45 menit",
+                "fare": "Rp 5,000",
+                "frequency": "20-30 menit",
+                "operational": "06:00 - 20:00",
+                "description": "Rute penghubung Kota Purbalingga dengan Kecamatan Bobotsari. Melewati area pemukiman dan perkebunan.",
+                "stops": [
+                    "Terminal Purbalingga",
+                    "Karangreja",
+                    "Karangjambu",
+                    "Pusat Bobotsari",
+                    "Terminal Bobotsari"
+                ],
+                "coordinates": [
+                    [-7.388889, 109.363056], // Terminal Purbalingga
+                    [-7.400000, 109.355000], // Karangreja
+                    [-7.410000, 109.350000], // Karangjambu
+                    [-7.420000, 109.345000], // Pusat Bobotsari
+                    [-7.425000, 109.340000]  // Terminal Bobotsari
+                ]
+            },
+            // Add more routes as needed
+        };
+    </script>
+
+</body>
+</html>

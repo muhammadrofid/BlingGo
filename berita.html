@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Berita terkini seputar Purbalingga, transportasi, dan perkembangan wilayah">
+    <meta name="keywords" content="berita purbalingga, transportasi, angkot, perkembangan kota, informasi lokal">
+    <meta name="author" content="BlingGo Team">
+    <title>Berita Purbalingga - BlingGo</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="assets/css/fontawesome.css">
+    <link rel="stylesheet" href="assets/css/templatemo-space-dynamic.css">
+    <link rel="stylesheet" href="assets/css/animated.css">
+    <link rel="stylesheet" href="assets/css/owl.css">
+    <link rel="stylesheet" href="assets/css/berita-style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Loading Animation CSS -->
+    <style>
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 50px;
+        }
+        
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .news-source-badge {
+            background: #667eea;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .news-category {
+            background: #f0f0f0;
+            color: #333;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-right: 5px;
+            display: inline-block;
+        }
+        
+        .pagination {
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .page-link {
+            color: #667eea;
+            border: 1px solid #dee2e6;
+        }
+        
+        .page-item.active .page-link {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ***** Preloader Start ***** -->
+    <div id="js-preloader" class="js-preloader">
+        <div class="preloader-inner">
+            <span class="dot"></span>
+            <div class="dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+    <!-- ***** Preloader End ***** -->
+
+    <!-- ***** Header Area Start ***** -->
+    <header class="header-area header-sticky wow slideInDown" data-wow-duration="0.75s" data-wow-delay="0s">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav">
+                        <!-- ***** Logo Start ***** -->
+                        <a href="index.html" class="logo">
+                            <img src="assets/images/logo.png" alt="Logo BlingGo">
+                        </a>
+                        <!-- ***** Logo End ***** -->
+                        
+                        <!-- ***** Menu Start ***** -->
+                        <ul class="nav">
+                            <li class="scroll-to-section"><a href="index.html">Beranda</a></li>
+                            <li class="scroll-to-section"><a href="index.html#about">Layanan</a></li>
+                            <li class="scroll-to-section"><a href="index.html#services">Tujuan</a></li>
+                            <li class="scroll-to-section"><a href="rute.html">Rute</a></li>
+                            <li class="scroll-to-section"><a href="berita.html" class="active">Berita</a></li>
+                            <li class="scroll-to-section"><a href="index.html#contact">Kontak</a></li>
+                            <li class="scroll-to-section">
+                                <div class="main-red-button">
+                                    <a href="index.html#contact">Hubungi Kami</a>
+                                </div>
+                            </li>
+                        </ul>
+                        <a class='menu-trigger'>
+                            <span>Menu</span>
+                        </a>
+                        <!-- ***** Menu End ***** -->
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ***** Header Area End ***** -->
+
+    <!-- ***** Hero Section ***** -->
+    <div class="main-banner berita-hero wow fadeIn" id="top" data-wow-duration="1s" data-wow-delay="0.5s">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="row">
+                        <div class="col-lg-6 align-self-center">
+                            <div class="left-content header-text wow fadeInLeft" data-wow-duration="1s" data-wow-delay="1s">
+                                <h6>Informasi Terkini</h6>
+                                <h2>Berita <span>Purbalingga</span> & Transportasi</h2>
+                                <p>Dapatkan informasi terkini seputar perkembangan transportasi, infrastruktur, dan berita terbaru dari Kabupaten Purbalingga.</p>
+                                
+                                <div class="berita-search-box mt-4">
+                                    <form id="berita-search-form">
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" id="search-berita" 
+                                                   placeholder="Cari berita tentang transportasi, angkot, atau perkembangan Purbalingga...">
+                                            <div class="input-group-append">
+                                                <button class="btn btn-primary" type="submit">
+                                                    <i class="fas fa-search"></i> Cari
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="right-image wow fadeInRight" data-wow-duration="1s" data-wow-delay="0.5s">
+                                <img src="assets/images/berita-hero.png" alt="Berita Purbalingga">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ***** Category Filter ***** -->
+    <section class="category-filter section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-category="all">Semua Berita</button>
+                        <button class="filter-btn" data-category="transportasi">Transportasi</button>
+                        <button class="filter-btn" data-category="infrastruktur">Infrastruktur</button>
+                        <button class="filter-btn" data-category="pemerintahan">Pemerintahan</button>
+                        <button class="filter-btn" data-category="wisata">Wisata</button>
+                        <button class="filter-btn" data-category="ekonomi">Ekonomi</button>
+                        <button class="filter-btn" data-category="pendidikan">Pendidikan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ***** Loading Spinner ***** -->
+    <div id="loading-spinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Sedang mengambil berita terbaru...</p>
+    </div>
+
+    <!-- ***** News Content ***** -->
+    <section class="news-content section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Featured News -->
+                    <div class="featured-news mb-5">
+                        <h3 class="section-title">Berita <span>Unggulan</span></h3>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="featured-news-card" id="featured-news">
+                                    <!-- Featured news will be loaded here -->
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="news-side-list" id="side-news">
+                                    <!-- Side news list will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Latest News -->
+                    <div class="latest-news">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h3 class="section-title">Berita <span>Terbaru</span></h3>
+                            <div class="news-count">
+                                <span id="news-count">0</span> Berita Ditemukan
+                            </div>
+                        </div>
+                        
+                        <div class="news-grid" id="news-grid">
+                            <!-- News articles will be loaded here -->
+                        </div>
+                        
+                        <!-- Pagination -->
+                        <nav aria-label="News pagination">
+                            <ul class="pagination" id="pagination">
+                                <!-- Pagination will be generated here -->
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <!-- Sidebar -->
+                    <div class="news-sidebar">
+                        <!-- News Sources -->
+                        <div class="sidebar-widget">
+                            <h5><i class="fas fa-newspaper"></i> Sumber Berita</h5>
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    <input type="checkbox" id="source1" name="source" value="radar" checked>
+                                    <label for="source1">Radar Banyumas</label>
+                                </div>
+                                <div class="source-item">
+                                    <input type="checkbox" id="source2" name="source" value="jateng" checked>
+                                    <label for="source2">Jateng News</label>
+                                </div>
+                                <div class="source-item">
+                                    <input type="checkbox" id="source3" name="source" value="purbalingga" checked>
+                                    <label for="source3">Purbalingga Kota</label>
+                                </div>
+                                <div class="source-item">
+                                    <input type="checkbox" id="source4" name="source" value="transportasi" checked>
+                                    <label for="source4">Dishub Purbalingga</label>
+                                </div>
+                            </div>
+                            <button class="btn btn-sm btn-primary btn-block mt-2" id="apply-filters">Terapkan Filter</button>
+                        </div>
+                        
+                        <!-- Popular News -->
+                        <div class="sidebar-widget mt-4">
+                            <h5><i class="fas fa-fire"></i> Populer</h5>
+                            <div class="popular-news-list" id="popular-news">
+                                <!-- Popular news will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <!-- Categories -->
+                        <div class="sidebar-widget mt-4">
+                            <h5><i class="fas fa-tags"></i> Kategori</h5>
+                            <div class="categories-list">
+                                <a href="#" class="category-tag" data-category="transportasi">
+                                    Transportasi <span class="badge badge-light">12</span>
+                                </a>
+                                <a href="#" class="category-tag" data-category="infrastruktur">
+                                    Infrastruktur <span class="badge badge-light">8</span>
+                                </a>
+                                <a href="#" class="category-tag" data-category="pemerintahan">
+                                    Pemerintahan <span class="badge badge-light">15</span>
+                                </a>
+                                <a href="#" class="category-tag" data-category="wisata">
+                                    Wisata <span class="badge badge-light">6</span>
+                                </a>
+                                <a href="#" class="category-tag" data-category="ekonomi">
+                                    Ekonomi <span class="badge badge-light">10</span>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- News Update Time -->
+                        <div class="sidebar-widget mt-4">
+                            <div class="update-info">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <strong>Terakhir Diperbarui</strong>
+                                    <p id="last-updated">Sedang memuat...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ***** About News Section ***** -->
+    <section class="about-news section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-heading text-center">
+                        <h2>Kenapa <em>Mengikuti</em> Berita <span>Purbalingga?</span></h2>
+                        <p>Informasi terkini membantu Anda dalam perencanaan perjalanan dan pengambilan keputusan</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-route"></i>
+                        </div>
+                        <h4>Update Rute</h4>
+                        <p>Dapatkan informasi perubahan rute angkot, pembangunan jalan, dan penutupan sementara</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h4>Perbaikan Infrastruktur</h4>
+                        <p>Pantau perkembangan perbaikan jalan, jembatan, dan fasilitas transportasi publik</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h4>Event & Kegiatan</h4>
+                        <p>Informasi event besar yang mempengaruhi lalu lintas dan ketersediaan angkutan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ***** Footer ***** -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="footer-logo">
+                        <img src="assets/images/logo.png" alt="BlingGo Logo" height="50">
+                        <p class="mt-3">Digitalisasi dan pengelompokan angkutan kota di Kabupaten Purbalingga</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h5>Link Cepat</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="rute.html">Peta Rute</a></li>
+                        <li><a href="berita.html">Berita</a></li>
+                        <li><a href="index.html#about">Layanan</a></li>
+                        <li><a href="index.html#contact">Kontak</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4">
+                    <h5>Kontak Kami</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope"></i> info@blinggo.id</li>
+                        <li><i class="fas fa-phone"></i> 0812-3456-789</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Kabupaten Purbalingga, Jawa Tengah</li>
+                    </ul>
+                    
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-lg-12">
+                    <div class="copyright text-center">
+                        <p>&copy; 2024 BlingGo. Semua hak dilindungi. | Dibuat oleh Kelompok 4 - Mata Kuliah Sistem Informasi Geografis</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/owl-carousel.js"></script>
+    <script src="assets/js/animation.js"></script>
+    <script src="assets/js/imagesloaded.js"></script>
+    <script src="assets/js/templatemo-custom.js"></script>
+    
+    <!-- Custom Berita Script -->
+    <script src="assets/js/berita-script.js"></script>
+    
+    <!-- Sample News Data (Initial) -->
+    <script>
+        // Initial news data - will be replaced with scraped data
+        const initialNewsData = [
+            {
+                id: 1,
+                title: "Penataan Terminal Purbalingga Mulai Digarap",
+                excerpt: "Pemerintah Kabupaten Purbalingga mulai melakukan penataan Terminal Purbalingga untuk meningkatkan kenyamanan penumpang.",
+                content: "Pemerintah Kabupaten Purbalingga melalui Dinas Perhubungan mulai melakukan penataan Terminal Purbalingga. Penataan ini bertujuan untuk meningkatkan kenyamanan penumpang dan pengemudi angkutan umum...",
+                image: "https://via.placeholder.com/600x400/667eea/ffffff?text=Terminal+Purbalingga",
+                source: "radar",
+                category: "transportasi",
+                date: "2024-03-15",
+                url: "#",
+                views: 1245
+            },
+            {
+                id: 2,
+                title: "Angkutan Wisata ke Curug Telu Ditingkatkan",
+                excerpt: "Dinas Pariwisata menambah jumlah angkutan khusus menuju objek wisata Curug Telu untuk memenuhi permintaan wisatawan.",
+                content: "Dinas Pariwisata Purbalingga menambah jumlah angkutan khusus yang melayani rute menuju objek wisata Curug Telu. Penambahan ini dilakukan untuk memenuhi permintaan wisatawan yang terus meningkat...",
+                image: "https://via.placeholder.com/600x400/4ECDC4/ffffff?text=Wisata+Purbalingga",
+                source: "purbalingga",
+                category: "wisata",
+                date: "2024-03-14",
+                url: "#",
+                views: 980
+            },
+            // More initial data...
+        ];
+        
+        // Function to scrape news from various sources
+        async function scrapeNewsFromSources() {
+            const sources = [
+                {
+                    name: "radar",
+                    url: "https://radarbanyumas.co.id/tag/purbalingga/",
+                    type: "website"
+                },
+                {
+                    name: "jateng",
+                    url: "https://jatengnews.co.id/category/purbalingga/",
+                    type: "website"
+                },
+                {
+                    name: "purbalingga",
+                    url: "https://purbalinggakota.go.id/berita",
+                    type: "government"
+                },
+                {
+                    name: "transportasi",
+                    url: "https://dishub.purbalinggakab.go.id/",
+                    type: "government"
+                }
+            ];
+            
+            // Note: Actual scraping requires backend/proxy due to CORS restrictions
+            // This is a simulation for frontend demonstration
+            return simulateScrapedData();
+        }
+        
+        function simulateScrapedData() {
+            // Simulated scraped news data
+            return [
+                {
+                    id: 101,
+                    title: "Revitalisasi Jalan Raya Purbalingga-Bobotsari Dimulai",
+                    excerpt: "Proyek revitalisasi jalan sepanjang 15 km dari Purbalingga menuju Bobotsari resmi dimulai.",
+                    content: "Pemerintah Kabupaten Purbalingga memulai proyek revitalisasi jalan sepanjang 15 km dari Purbalingga menuju Bobotsari. Proyek ini diharapkan selesai dalam waktu 6 bulan...",
+                    image: "https://via.placeholder.com/600x400/FF6B6B/ffffff?text=Revitalisasi+Jalan",
+                    source: "radar",
+                    category: "infrastruktur",
+                    date: "2024-03-20",
+                    url: "#",
+                    views: 1560
+                },
+                {
+                    id: 102,
+                    title: "Tambah 20 Unit Angkot Baru untuk Layani Wilayah Perbatasan",
+                    excerpt: "Pemerintah menambah 20 unit angkutan kota baru untuk melayani wilayah perbatasan kabupaten.",
+                    content: "Dalam upaya meningkatkan akses transportasi publik, Pemerintah Kabupaten Purbalingga menambah 20 unit angkutan kota baru. Angkot baru ini akan melayani wilayah perbatasan kabupaten...",
+                    image: "https://via.placeholder.com/600x400/45B7D1/ffffff?text=Angkot+Baru",
+                    source: "transportasi",
+                    category: "transportasi",
+                    date: "2024-03-19",
+                    url: "#",
+                    views: 1320
+                },
+                {
+                    id: 103,
+                    title: "Festival Purbalingga 2024: Persiapan dan Pengaturan Lalu Lintas",
+                    excerpt: "Persiapan Festival Purbalingga 2024 meliputi pengaturan lalu lintas dan penyediaan angkutan khusus.",
+                    content: "Menjelang pelaksanaan Festival Purbalingga 2024, Dinas Perhubungan menyiapkan pengaturan lalu lintas dan penyediaan angkutan khusus untuk mengantisipasi peningkatan kunjungan...",
+                    image: "https://via.placeholder.com/600x400/96E6B3/ffffff?text=Festival+Purbalingga",
+                    source: "jateng",
+                    category: "pemerintahan",
+                    date: "2024-03-18",
+                    url: "#",
+                    views: 2100
+                },
+                {
+                    id: 104,
+                    title: "Digitalisasi Pembayaran Angkot Masuk Tahap Uji Coba",
+                    excerpt: "Sistem pembayaran digital untuk angkutan kota mulai diuji coba di beberapa rute utama.",
+                    content: "Sistem pembayaran digital untuk angkutan kota di Purbalingga mulai memasuki tahap uji coba. Sistem ini diuji coba di beberapa rute utama untuk mengevaluasi efektivitasnya...",
+                    image: "https://via.placeholder.com/600x400/FECA57/ffffff?text=Pembayaran+Digital",
+                    source: "purbalingga",
+                    category: "transportasi",
+                    date: "2024-03-17",
+                    url: "#",
+                    views: 1780
+                },
+                {
+                    id: 105,
+                    title: "Pengembangan Kawasan Ekonomi Purbalingga Timur",
+                    excerpt: "Pembangunan kawasan ekonomi baru di Purbalingga Timur didukung dengan perbaikan infrastruktur transportasi.",
+                    content: "Pengembangan kawasan ekonomi baru di Purbalingga Timur mendapatkan dukungan penuh dari pemerintah daerah. Perbaikan infrastruktur transportasi menjadi fokus utama...",
+                    image: "https://via.placeholder.com/600x400/EE5A24/ffffff?text=Ekonomi+Purbalingga",
+                    source: "radar",
+                    category: "ekonomi",
+                    date: "2024-03-16",
+                    url: "#",
+                    views: 1450
+                },
+                {
+                    id: 106,
+                    title: "Penambahan Rute Angkutan Sekolah di 10 Kecamatan",
+                    excerpt: "Pemerintah menambah rute angkutan sekolah di 10 kecamatan untuk meningkatkan akses pendidikan.",
+                    content: "Dalam rangka meningkatkan akses pendidikan, Pemerintah Kabupaten Purbalingga menambah rute angkutan sekolah di 10 kecamatan. Program ini diharapkan dapat membantu siswa...",
+                    image: "https://via.placeholder.com/600x400/9980FA/ffffff?text=Angkutan+Sekolah",
+                    source: "transportasi",
+                    category: "pendidikan",
+                    date: "2024-03-15",
+                    url: "#",
+                    views: 1230
+                }
+            ];
+        }
+    </script>
+
+</body>
+</html>
